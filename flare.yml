@@ -1,0 +1,12 @@
+# flare.yml: plainsync CI on Flare. Mirrors .github/workflows/ci.yml.
+# desktop-release.yml stays on GitHub Actions (dmg + exe build matrix).
+jobs:
+  verify:
+    cache:
+      key: npm-cache-v1
+      paths: [.npm-cache]
+      restore-keys: [npm-cache-]
+    steps:
+      - run: node --version && npm --version
+      - run: npm ci --cache .npm-cache --prefer-offline --no-audit --no-fund
+      - run: npm run check
