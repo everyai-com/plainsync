@@ -51,6 +51,17 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" suppressHydrationWarning>
       <body className={`${geistSans.variable} ${geistMono.variable} ${lora.variable}`}>
         {children}
+        {/* Posthorse analytics, hosted build only: set NEXT_PUBLIC_POSTHORSE_KEY=phi_4d87ba20912f8eb152ec9033f6342ee8
+            at build time. Self-hosted copies leave it unset and send nothing. No accounts, so no identify; the SDK masks all text and inputs. */}
+        {process.env.NEXT_PUBLIC_POSTHORSE_KEY ? (
+          <script
+            src="https://posthorse.everyai-com.workers.dev/sdk/posthorse.min.js"
+            data-host="https://posthorse.everyai-com.workers.dev"
+            data-key={process.env.NEXT_PUBLIC_POSTHORSE_KEY}
+            data-record=""
+            defer
+          />
+        ) : null}
       </body>
     </html>
   );
